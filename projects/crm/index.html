@@ -1,44 +1,274 @@
-⚙
-AutoCRM
-📊 Дашборд
-📋 Заказы
-👥 Клиенты
-Дашборд
-+ Новый заказ
-Выручка (оплачено)
-31 000 ₽
-Заказов в работе
-4
-Средний чек
-6 200 ₽
-Клиентов в базе
-5
-Выручка за 7 дней
-3.2к
-Вт
-4.8к
-Ср
-1.5к
-Чт
-18.5к
-Пт
-3к
-Сб
-Вс
-Пн
-Последние заказы
-Ольга Белова
-Замена масла и ТО
-Новый
-Дмитрий Соколов
-Развал-схождение
-Новый
-Марина Крылова
-Шиномонтаж
-В работе
-Игорь Волков
-Диагностика
-В работе
-Алексей Морозов
-Тормозная система
-Готов
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoCRM — управление заказами и клиентами</title>
+<style>
+:root{--bg:#f4f6fa;--side:#12161d;--card:#fff;--line:#e4e8ef;--text:#1b2230;--muted:#7a8497;--accent:#ff6a1a;--blue:#3b82f6;--green:#22b573;--yellow:#f5a524;--red:#e5484d;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:15px}
+button{font:inherit;cursor:pointer}
+.side{width:230px;background:var(--side);color:#c8cfdc;padding:22px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px;color:#fff;padding:0 10px 24px}
+.brand i{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#ff6a1a,#ff9a3c);display:grid;place-items:center;color:#1a0d02;font-style:normal}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;color:inherit;border-radius:10px;text-align:left;margin-bottom:4px;transition:.15s}
+.nav button:hover{background:#1c222c}
+.nav button.on{background:var(--accent);color:#1a0d02;font-weight:700}
+.side .foot{margin-top:auto;padding:10px;font-size:12px;color:#6c778a}
+.side .foot button{background:none;border:1px solid #2a3240;color:#8f9aab;padding:8px 10px;border-radius:8px;margin-top:8px;width:100%}
+main{flex:1;padding:28px 34px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:14px;flex-wrap:wrap}
+h1{font-size:26px}
+.btn{background:var(--accent);color:#1a0d02;border:0;padding:11px 18px;border-radius:10px;font-weight:700}
+.btn:hover{filter:brightness(1.07)}
+.btn.sec{background:#fff;color:var(--text);border:1px solid var(--line);font-weight:600}
+.btn.danger{background:#fdecec;color:var(--red)}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.search{max-width:300px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.kpi small{color:var(--muted)}
+.kpi b{display:block;font-size:28px;margin-top:6px}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.card h3{margin-bottom:14px;font-size:16px}
+.chart{display:flex;align-items:flex-end;gap:12px;height:190px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.bar div{width:100%;background:linear-gradient(180deg,var(--accent),#ff9a3c);border-radius:8px 8px 3px 3px;min-height:3px;transition:.4s}
+.bar span{font-size:12px;color:var(--muted)}
+.bar em{font-style:normal;font-size:11px;color:var(--muted)}
+.list-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);gap:10px}
+.list-row:last-child{border:0}
+.list-row small{color:var(--muted);display:block}
+
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.s-new{background:#e8f0ff;color:var(--blue)}
+.s-work{background:#fff3dc;color:#c27d00}
+.s-done{background:#e3f7ed;color:#119a5c}
+.s-paid{background:#eceef3;color:#566074}
+
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:14px;overflow-x:auto;padding-bottom:10px}
+.col{background:#eaedf3;border-radius:var(--r);padding:12px;min-height:300px}
+.col.over{outline:2px dashed var(--accent)}
+.col h4{display:flex;justify-content:space-between;margin-bottom:12px;font-size:14px;padding:2px 4px}
+.col h4 span{color:var(--muted);font-weight:500}
+.ord{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid var(--line);cursor:grab}
+.ord:active{cursor:grabbing}
+.ord b{display:block;margin-bottom:2px}
+.ord small{color:var(--muted)}
+.ord .row{display:flex;justify-content:space-between;margin-top:10px;font-weight:700;align-items:center}
+
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#fafbfd}
+tr:last-child td{border:0}
+tbody tr:hover{background:#fafbfd}
+td .act{display:flex;gap:6px;justify-content:flex-end}
+td .act button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+
+.modal{position:fixed;inset:0;background:rgba(10,14,22,.5);display:none;place-items:center;z-index:100;padding:16px}
+.modal.open{display:grid}
+.dlg{background:#fff;border-radius:18px;padding:26px;width:100%;max-width:440px;max-height:92vh;overflow:auto}
+.dlg h2{margin-bottom:16px;font-size:20px}
+.dlg label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+.dlg .btns{display:flex;gap:10px;margin-top:22px;justify-content:flex-end}
+.toast{position:fixed;bottom:24px;right:24px;background:#12161d;color:#fff;padding:13px 20px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;z-index:200}
+.toast.show{opacity:1;transform:none}
+.mbar{display:none}
+@media(max-width:900px){
+  body{flex-direction:column}
+  .side{width:100%;height:auto;position:static;flex-direction:row;align-items:center;padding:10px;overflow-x:auto}
+  .brand{padding:0 10px 0 4px}.nav{display:flex}.nav button{white-space:nowrap;margin:0}
+  .side .foot{display:none}
+  main{padding:20px 14px}
+  .kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
+  .tw{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="brand"><i>⚙</i> AutoCRM</div>
+  <nav class="nav" id="nav">
+    <button data-v="dash" class="on">📊 Дашборд</button>
+    <button data-v="orders">📋 Заказы</button>
+    <button data-v="clients">👥 Клиенты</button>
+  </nav>
+  <div class="foot">Данные хранятся в вашем браузере.<button id="reset">Сбросить демо-данные</button></div>
+</aside>
+
+<main id="app"></main>
+
+<div class="modal" id="modal"><div class="dlg" id="dlg"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ST={new:['Новый','s-new'],work:['В работе','s-work'],done:['Готов','s-done'],paid:['Оплачен','s-paid']};
+const SERVICES=['Шиномонтаж','Диагностика','Замена масла и ТО','Ремонт подвески','Тормозная система','Развал-схождение'];
+const KEY='autocrm_v1';
+let db=load(),view='dash',q='';
+
+function demo(){
+  const d=n=>{const x=new Date();x.setDate(x.getDate()-n);return x.toISOString().slice(0,10)};
+  const clients=[
+    {id:1,name:'Алексей Морозов',phone:'+7 (903) 112-45-67',car:'Toyota Camry',note:'Постоянный клиент'},
+    {id:2,name:'Марина Крылова',phone:'+7 (916) 553-21-09',car:'Hyundai Tucson',note:''},
+    {id:3,name:'Дмитрий Соколов',phone:'+7 (925) 774-88-30',car:'Skoda Octavia',note:'Хранит шины у нас'},
+    {id:4,name:'Ольга Белова',phone:'+7 (999) 210-15-42',car:'Kia Rio',note:''},
+    {id:5,name:'Игорь Волков',phone:'+7 (905) 667-04-18',car:'BMW X5',note:'Только оригинальные запчасти'}];
+  const orders=[
+    {id:1,clientId:1,service:'Шиномонтаж',amount:3200,status:'paid',date:d(6)},
+    {id:2,clientId:3,service:'Замена масла и ТО',amount:4800,status:'paid',date:d(5)},
+    {id:3,clientId:2,service:'Диагностика',amount:1500,status:'paid',date:d(4)},
+    {id:4,clientId:5,service:'Ремонт подвески',amount:18500,status:'paid',date:d(3)},
+    {id:5,clientId:4,service:'Развал-схождение',amount:3000,status:'paid',date:d(2)},
+    {id:6,clientId:1,service:'Тормозная система',amount:7400,status:'done',date:d(1)},
+    {id:7,clientId:5,service:'Диагностика',amount:2200,status:'work',date:d(0)},
+    {id:8,clientId:2,service:'Шиномонтаж',amount:3600,status:'work',date:d(0)},
+    {id:9,clientId:3,service:'Развал-схождение',amount:3000,status:'new',date:d(0)},
+    {id:10,clientId:4,service:'Замена масла и ТО',amount:3900,status:'new',date:d(0)}];
+  return {clients,orders,seq:{c:6,o:11}};
+}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||demo()}catch{return demo()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+const $=s=>document.querySelector(s);
+const money=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const client=id=>db.clients.find(c=>c.id===id)||{name:'—',car:''};
+const fdate=s=>new Date(s).toLocaleDateString('ru-RU',{day:'2-digit',month:'short'});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
+
+/* ---------- render ---------- */
+function render(){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  $('#app').innerHTML={dash:vDash,orders:vOrders,clients:vClients}[view]();
+  if(view==='orders')bindDnD();
+}
+
+function vDash(){
+  const paid=db.orders.filter(o=>o.status==='paid');
+  const revenue=paid.reduce((s,o)=>s+o.amount,0);
+  const active=db.orders.filter(o=>o.status==='new'||o.status==='work').length;
+  const avg=paid.length?revenue/paid.length:0;
+  // выручка по последним 7 дням
+  const days=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-(6-i));return x.toISOString().slice(0,10)});
+  const sums=days.map(d=>paid.filter(o=>o.date===d).reduce((s,o)=>s+o.amount,0));
+  const max=Math.max(...sums,1);
+  const wd=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+  const recent=[...db.orders].sort((a,b)=>b.id-a.id).slice(0,5);
+  return `<div class="top"><h1>Дашборд</h1><button class="btn" onclick="editOrder()">+ Новый заказ</button></div>
+  <div class="kpis">
+    <div class="card kpi"><small>Выручка (оплачено)</small><b>${money(revenue)}</b></div>
+    <div class="card kpi"><small>Заказов в работе</small><b>${active}</b></div>
+    <div class="card kpi"><small>Средний чек</small><b>${money(avg)}</b></div>
+    <div class="card kpi"><small>Клиентов в базе</small><b>${db.clients.length}</b></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Выручка за 7 дней</h3><div class="chart">${sums.map((v,i)=>`<div class="bar"><em>${v?Math.round(v/1000*10)/10+'к':''}</em><div style="height:${v/max*100}%"></div><span>${wd[new Date(days[i]).getDay()]}</span></div>`).join('')}</div></div>
+    <div class="card"><h3>Последние заказы</h3>${recent.map(o=>`<div class="list-row"><div><b>${esc(client(o.clientId).name)}</b><small>${esc(o.service)}</small></div><span class="badge ${ST[o.status][1]}">${ST[o.status][0]}</span></div>`).join('')||'<div class="empty">Пока нет заказов</div>'}</div>
+  </div>`;
+}
+
+function vOrders(){
+  const f=o=>!q||(client(o.clientId).name+o.service+client(o.clientId).car).toLowerCase().includes(q);
+  return `<div class="top"><h1>Заказы</h1><div style="display:flex;gap:10px"><input class="search" placeholder="Поиск…" value="${esc(q)}" oninput="q=this.value.toLowerCase();render();refocus()"><button class="btn" onclick="editOrder()">+ Новый заказ</button></div></div>
+  <div class="kanban">${Object.entries(ST).map(([k,[name]])=>{
+    const items=db.orders.filter(o=>o.status===k&&f(o));
+    return `<div class="col" data-s="${k}"><h4>${name}<span>${items.length} · ${money(items.reduce((s,o)=>s+o.amount,0))}</span></h4>
+    ${items.map(o=>`<div class="ord" draggable="true" data-id="${o.id}" onclick="editOrder(${o.id})"><b>${esc(client(o.clientId).name)}</b><small>${esc(client(o.clientId).car)}</small><div style="margin-top:8px">${esc(o.service)}</div><div class="row"><span>${money(o.amount)}</span><small>${fdate(o.date)}</small></div></div>`).join('')}</div>`}).join('')}</div>
+  <p style="color:var(--muted);margin-top:8px;font-size:13px">Перетаскивайте карточки между колонками, чтобы менять статус. Клик — редактирование.</p>`;
+}
+
+function vClients(){
+  const list=db.clients.filter(c=>!q||(c.name+c.phone+c.car).toLowerCase().includes(q));
+  return `<div class="top"><h1>Клиенты</h1><div style="display:flex;gap:10px"><input class="search" placeholder="Поиск по имени, телефону, авто…" value="${esc(q)}" oninput="q=this.value.toLowerCase();render();refocus()"><button class="btn sec" onclick="exportCSV()">⬇ CSV</button><button class="btn" onclick="editClient()">+ Клиент</button></div></div>
+  <div class="tw"><table><thead><tr><th>Клиент</th><th>Телефон</th><th>Автомобиль</th><th>Заказов</th><th>Сумма</th><th></th></tr></thead><tbody>
+  ${list.map(c=>{const os=db.orders.filter(o=>o.clientId===c.id);return `<tr><td><b>${esc(c.name)}</b>${c.note?`<br><small style="color:var(--muted)">${esc(c.note)}</small>`:''}</td><td>${esc(c.phone)}</td><td>${esc(c.car)}</td><td>${os.length}</td><td>${money(os.reduce((s,o)=>s+o.amount,0))}</td><td><div class="act"><button onclick="editClient(${c.id})">✏️</button><button onclick="delClient(${c.id})">🗑</button></div></td></tr>`}).join('')}
+  </tbody></table>${list.length?'':'<div class="empty">Ничего не найдено</div>'}</div>`;
+}
+function refocus(){const i=document.querySelector('.search');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+
+/* ---------- drag & drop ---------- */
+function bindDnD(){
+  let dragId=null;
+  document.querySelectorAll('.ord').forEach(el=>{
+    el.addEventListener('dragstart',e=>{dragId=+el.dataset.id;e.dataTransfer.setData('text/plain',dragId)});
+  });
+  document.querySelectorAll('.col').forEach(col=>{
+    col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('over')});
+    col.addEventListener('dragleave',()=>col.classList.remove('over'));
+    col.addEventListener('drop',e=>{
+      e.preventDefault();
+      const o=db.orders.find(o=>o.id===dragId);
+      if(o&&o.status!==col.dataset.s){o.status=col.dataset.s;save();toast('Статус: '+ST[o.status][0])}
+      render();
+    });
+  });
+}
+
+/* ---------- modals ---------- */
+function openModal(html){$('#dlg').innerHTML=html;$('#modal').classList.add('open')}
+function closeModal(){$('#modal').classList.remove('open')}
+$('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function editClient(id){
+  const c=db.clients.find(x=>x.id===id)||{name:'',phone:'',car:'',note:''};
+  openModal(`<h2>${id?'Редактировать клиента':'Новый клиент'}</h2>
+  <label>Имя *</label><input id="f-name" value="${esc(c.name)}">
+  <label>Телефон *</label><input id="f-phone" value="${esc(c.phone)}" placeholder="+7 (___) ___-__-__">
+  <label>Автомобиль</label><input id="f-car" value="${esc(c.car)}">
+  <label>Заметка</label><textarea id="f-note" rows="2">${esc(c.note)}</textarea>
+  <div class="btns"><button class="btn sec" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveClient(${id||0})">Сохранить</button></div>`);
+  $('#f-name').focus();
+}
+function saveClient(id){
+  const name=$('#f-name').value.trim(),phone=$('#f-phone').value.trim();
+  if(!name||!phone){toast('Заполните имя и телефон');return}
+  const data={name,phone,car:$('#f-car').value.trim(),note:$('#f-note').value.trim()};
+  if(id)Object.assign(db.clients.find(c=>c.id===id),data);else db.clients.push({id:db.seq.c++,...data});
+  save();closeModal();render();toast('Клиент сохранён');
+}
+function delClient(id){
+  const n=db.orders.filter(o=>o.clientId===id).length;
+  if(!confirm(`Удалить клиента${n?` и его заказы (${n})`:''}?`))return;
+  db.clients=db.clients.filter(c=>c.id!==id);db.orders=db.orders.filter(o=>o.clientId!==id);
+  save();render();toast('Клиент удалён');
+}
+function editOrder(id){
+  if(!db.clients.length){toast('Сначала добавьте клиента');view='clients';render();return}
+  const o=db.orders.find(x=>x.id===id)||{clientId:db.clients[0].id,service:SERVICES[0],amount:'',status:'new',date:new Date().toISOString().slice(0,10)};
+  openModal(`<h2>${id?'Заказ №'+id:'Новый заказ'}</h2>
+  <label>Клиент</label><select id="f-client">${db.clients.map(c=>`<option value="${c.id}" ${c.id===o.clientId?'selected':''}>${esc(c.name)} — ${esc(c.car)}</option>`).join('')}</select>
+  <label>Услуга</label><select id="f-service">${SERVICES.map(s=>`<option ${s===o.service?'selected':''}>${s}</option>`).join('')}</select>
+  <label>Сумма, ₽ *</label><input id="f-amount" type="number" min="0" value="${o.amount}">
+  <label>Статус</label><select id="f-status">${Object.entries(ST).map(([k,[n]])=>`<option value="${k}" ${k===o.status?'selected':''}>${n}</option>`).join('')}</select>
+  <label>Дата</label><input id="f-date" type="date" value="${o.date}">
+  <div class="btns">${id?`<button class="btn danger" onclick="delOrder(${id})" style="margin-right:auto">Удалить</button>`:''}<button class="btn sec" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveOrder(${id||0})">Сохранить</button></div>`);
+}
+function saveOrder(id){
+  const amount=+$('#f-amount').value;
+  if(!(amount>0)){toast('Укажите сумму');return}
+  const data={clientId:+$('#f-client').value,service:$('#f-service').value,amount,status:$('#f-status').value,date:$('#f-date').value};
+  if(id)Object.assign(db.orders.find(o=>o.id===id),data);else db.orders.push({id:db.seq.o++,...data});
+  save();closeModal();render();toast('Заказ сохранён');
+}
+function delOrder(id){if(!confirm('Удалить заказ?'))return;db.orders=db.orders.filter(o=>o.id!==id);save();closeModal();render();toast('Заказ удалён')}
+
+function exportCSV(){
+  const rows=[['Имя','Телефон','Авто','Заказов','Сумма']].concat(db.clients.map(c=>{const os=db.orders.filter(o=>o.clientId===c.id);return [c.name,c.phone,c.car,os.length,os.reduce((s,o)=>s+o.amount,0)]}));
+  const csv='﻿'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='clients.csv';a.click();
+}
+
+/* ---------- init ---------- */
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;q='';render()}});
+$('#reset').onclick=()=>{if(confirm('Вернуть демо-данные? Ваши изменения будут потеряны.')){db=demo();save();render();toast('Данные сброшены')}};
+render();
+</script>
+</body>
+</html>

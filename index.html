@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Татаев Элгуджа — веб-разработка</title>
+<meta name="description" content="Портфолио: веб-проекты — лендинг автосервиса и CRM-система.">
+<style>
+:root{--bg:#0d1016;--card:#161b24;--line:#252c39;--text:#eef1f6;--muted:#8d98aa;--accent:#7c9cff;--accent2:#b58cff;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+section{padding:80px 0}
+.tag{display:inline-block;color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.lead{color:var(--muted);max-width:640px;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:700;font-size:15px;transition:.2s;border:1px solid var(--line)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0d12;border-color:transparent}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--accent)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* hero */
+.hero{padding:120px 0 80px;background:radial-gradient(800px 420px at 90% 0%,rgba(124,156,255,.18),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(181,140,255,.10),transparent 60%)}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;margin-bottom:18px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:19px;color:var(--muted);max-width:620px;margin-bottom:34px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
+.chips span{padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--muted);background:var(--card)}
+
+/* projects */
+.projects{display:grid;gap:26px}
+.project{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;transition:.25s}
+.project:hover{border-color:rgba(124,156,255,.5);transform:translateY(-3px)}
+.project.flip .shot{order:2}
+.shot{min-height:340px;position:relative;overflow:hidden;background:#0a0d13;display:flex;align-items:center;justify-content:center;padding:26px}
+.shot .frame{width:100%;height:100%;min-height:280px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(160deg,#1b2230,#0f131b);padding:18px;display:flex;flex-direction:column;gap:10px}
+.bar-top{display:flex;gap:6px}
+.bar-top i{width:9px;height:9px;border-radius:50%;background:#3a4354}
+.blk{height:12px;border-radius:6px;background:#2a3242}
+.blk.w70{width:70%}.blk.w50{width:50%}.blk.w90{width:90%}
+.blk.acc{background:linear-gradient(90deg,var(--accent),var(--accent2));height:44px;width:60%;margin-top:6px}
+.grid-blk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.grid-blk div{height:48px;border-radius:8px;background:#222a38}
+.info{padding:36px}
+.info .num{color:var(--muted);font-size:13px;margin-bottom:6px}
+.info h3{font-size:26px;margin-bottom:10px}
+.info .desc{color:var(--muted);margin-bottom:18px}
+.info h4{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--text);margin:18px 0 8px}
+.info ul{list-style:none;color:var(--muted);font-size:15px}
+.info li{padding-left:18px;position:relative;margin-bottom:5px}
+.info li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.stack span{font-size:12px;padding:4px 10px;border-radius:8px;background:#1f2634;color:#b4bdcd}
+.links{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.links .btn{padding:11px 18px;font-size:14px}
+
+/* about */
+.about{background:#11151d}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.skill h3{font-size:17px;margin-bottom:8px}
+.skill p{color:var(--muted);font-size:15px}
+
+/* contacts */
+.contact{text-align:center}
+.contact .lead{margin:0 auto 30px}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+
+.reveal{opacity:0;transform:translateY(22px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .project,.project.flip{grid-template-columns:1fr}
+  .project.flip .shot{order:0}
+  .shot{min-height:260px}
+  .skills{grid-template-columns:1fr}
+  .info{padding:26px}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">Портфолио · Веб-разработка</span>
+    <h1>Привет, я <span>Элгуджа Татаев</span></h1>
+    <p>Создаю адаптивные сайты и веб-приложения: от лендингов, которые приводят клиентов, до внутренних CRM-систем, которыми удобно пользоваться каждый день.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">Смотреть проекты →</a>
+      <a href="#contact" class="btn btn-ghost">Связаться</a>
+    </div>
+    <div class="chips">
+      <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Адаптивная верстка</span><span>Интерактивные интерфейсы</span><span>UX</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <span class="tag">Проекты</span>
+    <h2>Избранные работы</h2>
+    <p class="lead">Два проекта из разных сфер: лендинг для бизнеса и рабочий инструмент для управления.</p>
+
+    <div class="projects" style="margin-top:44px">
+
+      <!-- Проект 1 -->
+      <article class="project reveal">
+        <div class="shot">
+          <div class="frame">
+            <div class="bar-top"><i></i><i></i><i></i></div>
+            <div class="blk w70"></div>
+            <div class="blk w90"></div>
+            <div class="blk acc"></div>
+            <div class="grid-blk"><div></div><div></div><div></div></div>
+            <div class="blk w50" style="margin-top:6px"></div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="num">01 · Лендинг</div>
+          <h3>Сайт автосервиса «ТурбоГараж»</h3>
+          <p class="desc">Одностраничный сайт для автосервиса и шиномонтажа с акцентом на запись клиентов.</p>
+          <h4>Задача</h4>
+          <p class="desc">Показать услуги и цены, снизить число звонков с вопросом о стоимости и собрать заявки.</p>
+          <h4>Что сделано</h4>
+          <ul>
+            <li>Калькулятор стоимости шиномонтажа с выбором радиуса дисков и допуслуг</li>
+            <li>Форма записи с проверкой полей</li>
+            <li>Блоки «Как работаем», отзывы и FAQ</li>
+            <li>Адаптивная вёрстка с мобильным меню</li>
+          </ul>
+          <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <div class="links">
+            <a class="btn btn-primary" href="projects/landing/index.html">Открыть демо →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Проект 2 -->
+      <article class="project flip reveal">
+        <div class="shot">
+          <div class="frame">
+            <div class="bar-top"><i></i><i></i><i></i></div>
+            <div class="grid-blk" style="grid-template-columns:1fr 1fr 1fr 1fr;margin-top:4px"><div style="height:70px"></div><div style="height:70px"></div><div style="height:70px"></div><div style="height:70px"></div></div>
+            <div class="blk w90" style="margin-top:8px"></div>
+            <div class="blk w70"></div>
+            <div class="blk w50"></div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="num">02 · Веб-приложение</div>
+          <h3>CRM-система AutoCRM</h3>
+          <p class="desc">Рабочий инструмент для сервиса: учёт клиентов, заказов и выручки в одном окне.</p>
+          <h4>Задача</h4>
+          <p class="desc">Заменить блокнот и таблицы простым интерфейсом, которым удобно пользоваться каждый день.</p>
+          <h4>Что сделано</h4>
+          <ul>
+            <li>Дашборд с ключевыми показателями и графиком выручки за 7 дней</li>
+            <li>Канбан-доска заказов с перетаскиванием между статусами</li>
+            <li>База клиентов с поиском, редактированием и выгрузкой в CSV</li>
+            <li>Хранение данных в браузере без сервера</li>
+          </ul>
+          <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Drag &amp; Drop</span><span>LocalStorage</span></div>
+          <div class="links">
+            <a class="btn btn-primary" href="projects/crm/index.html">Открыть демо →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <span class="tag">Навыки</span>
+    <h2>Что я умею</h2>
+    <p class="lead">Пишу код, который аккуратно выглядит и работает одинаково на любом экране.</p>
+    <div class="skills">
+      <div class="skill reveal"><h3>Верстка и дизайн</h3><p>Адаптивные страницы, аккуратная типографика, анимации без перегруза.</p></div>
+      <div class="skill reveal"><h3>Интерактив</h3><p>Формы с валидацией, калькуляторы, drag &amp; drop, работа с данными в браузере.</p></div>
+      <div class="skill reveal"><h3>Продукт</h3><p>Понимаю задачу бизнеса и делаю интерфейс под реального пользователя.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="tag">Контакты</span>
+    <h2>Работаем вместе?</h2>
+    <p class="lead">Напишите о задаче — отвечу в течение дня и предложу решение.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:tataev.elgudzha@mail.ru">✉ Почта</a>
+      <a class="btn btn-ghost" href="https://t.me/Etadtaev" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn-ghost" href="https://github.com/your_username" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Татаев Элгуджа · Веб-разработка</div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,146 +1,340 @@
-⚙
-ТурбоГараж
-Услуги
-Калькулятор
-Как работаем
-Отзывы
-Вопросы
-Контакты
-+7 (800) 555-01-23
-Автосервис · Шиномонтаж · Диагностика
-Ваш автомобиль в надёжных руках
-Меняем шины за 30 минут, чиним без лишних замен и честно называем цену до начала работ. Гарантия на все услуги — 12 месяцев.
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТурбоГараж — автосервис и шиномонтаж</title>
+<meta name="description" content="Автосервис и шиномонтаж ТурбоГараж: диагностика, ремонт, сезонная смена шин. Запись онлайн, гарантия на работы.">
+<style>
+:root{
+  --bg:#0e1013; --bg2:#151920; --card:#1a1f27; --line:#262d38;
+  --text:#eef1f5; --muted:#8f9aab; --accent:#ff6a1a; --accent2:#ff9a3c;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+.lead{color:var(--muted);max-width:620px;font-size:18px;margin-bottom:44px}
+.tag{display:inline-block;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 28px;border-radius:12px;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:.2s;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a0d02;box-shadow:0 10px 30px -10px var(--accent)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px var(--accent)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 
-Записаться онлайн →
-Рассчитать стоимость
-0
-лет на рынке
-0
-довольных клиентов
-0
-минут на комплект шин
-Услуги
-Всё для вашего авто в одном месте
-Прозрачные цены без скрытых доплат. Точную стоимость назовём после осмотра.
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(14,16,19,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#1a0d02;font-style:normal}
+.menu{display:flex;gap:28px;color:var(--muted);font-size:15px}
+.menu a:hover{color:var(--text)}
+.phone{font-weight:700}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:28px;cursor:pointer}
 
-🛞
-Шиномонтаж
-Снятие, установка, балансировка, ремонт проколов. Работаем с R13–R22.
+/* hero */
+.hero{padding:150px 0 90px;background:
+  radial-gradient(900px 500px at 85% 10%,rgba(255,106,26,.22),transparent 60%),
+  radial-gradient(600px 400px at 0% 100%,rgba(255,154,60,.08),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,66px);font-weight:800;margin-bottom:20px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:19px;color:var(--muted);max-width:520px;margin-bottom:34px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:40px;margin-top:50px;flex-wrap:wrap}
+.stats b{display:block;font-size:34px;color:var(--accent)}
+.stats small{color:var(--muted)}
+.wheel-box{display:grid;place-items:center}
+.wheel{width:min(380px,80vw);aspect-ratio:1;animation:spin 14s linear infinite;filter:drop-shadow(0 30px 50px rgba(255,106,26,.25))}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-от 1 600 ₽
-🔍
-Компьютерная диагностика
-Считываем ошибки, проверяем датчики и электронику всех марок.
+/* services */
+.services{background:var(--bg2)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,106,26,.5)}
+.ico{font-size:30px;width:56px;height:56px;border-radius:14px;background:rgba(255,106,26,.12);display:grid;place-items:center;margin-bottom:18px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.price{color:var(--accent);font-weight:800;font-size:18px}
 
-от 900 ₽
-🛢️
-Замена масла и ТО
-Масло, фильтры, жидкости. Плановое обслуживание по регламенту.
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px}
+label{display:block;font-size:14px;color:var(--muted);margin:16px 0 6px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.total{font-size:46px;font-weight:800;color:var(--accent);margin:8px 0 4px}
+.checks label{display:flex;gap:10px;align-items:center;color:var(--text);margin:10px 0;cursor:pointer}
+.checks input{width:auto;accent-color:var(--accent)}
 
-от 1 200 ₽
-🔧
-Ремонт подвески
-Амортизаторы, рычаги, сайлентблоки, ступичные подшипники.
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding-top:56px}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:0;font-size:44px;font-weight:800;color:var(--line)}
+.step h3{margin-bottom:6px;font-size:19px}
+.step p{color:var(--muted);font-size:15px}
 
-от 1 500 ₽
-🛑
-Тормозная система
-Колодки, диски, суппорты, прокачка тормозной жидкости.
+/* reviews */
+.reviews{background:var(--bg2)}
+.stars{color:var(--accent2);letter-spacing:3px;margin-bottom:10px}
+.who{margin-top:16px;font-weight:700}
+.who small{display:block;color:var(--muted);font-weight:400}
 
-от 1 000 ₽
-📐
-Развал-схождение
-3D-стенд, точная регулировка углов — машина держит дорогу.
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--accent);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:12px}
 
-от 2 500 ₽
-Калькулятор
-Узнайте стоимость шиномонтажа за минуту
-Выберите радиус дисков и дополнительные услуги — получите ориентировочную цену комплекта из 4 колёс.
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.info p{margin-bottom:18px;color:var(--muted)}
+.info b{display:block;color:var(--text);font-size:18px}
+.ok{display:none;background:rgba(60,200,120,.12);border:1px solid rgba(60,200,120,.4);color:#7be0a8;padding:16px;border-radius:12px;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-Радиус дисков
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
 
-R16–R17
-Тип автомобиля
+@media(max-width:900px){
+  .hero-grid,.calc,.contact{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .wheel-box{order:-1}
+  .menu{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg2);flex-direction:column;padding:20px;gap:16px;border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .phone{display:none}
+  section{padding:64px 0}
+}
+@media(max-width:560px){.grid3,.steps{grid-template-columns:1fr}.stats{gap:24px}}
+</style>
+</head>
+<body>
 
-Легковой
-Балансировка колёс (+800 ₽)
-Мойка колёс (+600 ₽)
-Сезонное хранение шин (+1 000 ₽)
-Замена вентилей (+400 ₽)
-Ориентировочная стоимость
-2 000 ₽
-Итоговая цена подтверждается мастером после осмотра. При записи онлайн — скидка 5%.
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><i>⚙</i> ТурбоГараж</a>
+    <nav class="menu" id="menu">
+      <a href="#services">Услуги</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#process">Как работаем</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+78005550123">+7 (800) 555-01-23</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
 
-Записаться со скидкой
-Как работаем
-Четыре простых шага
-Никакой бюрократии — от заявки до выдачи ключей.
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">Автосервис · Шиномонтаж · Диагностика</span>
+      <h1>Ваш автомобиль в <span>надёжных руках</span></h1>
+      <p>Меняем шины за 30 минут, чиним без лишних замен и честно называем цену до начала работ. Гарантия на все услуги — 12 месяцев.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Записаться онлайн →</a>
+        <a href="#calc" class="btn btn-ghost">Рассчитать стоимость</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="12">0</b><small>лет на рынке</small></div>
+        <div><b data-count="18500">0</b><small>довольных клиентов</small></div>
+        <div><b data-count="30">0</b><small>минут на комплект шин</small></div>
+      </div>
+    </div>
+    <div class="wheel-box">
+      <svg class="wheel" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="96" fill="#14171c" stroke="#262d38" stroke-width="2"/>
+        <circle cx="100" cy="100" r="82" fill="none" stroke="#1f242c" stroke-width="10" stroke-dasharray="6 6"/>
+        <circle cx="100" cy="100" r="64" fill="#1a1f27" stroke="#ff6a1a" stroke-width="3"/>
+        <g stroke="#ff6a1a" stroke-width="7" stroke-linecap="round">
+          <path d="M100 100 L100 46"/><path d="M100 100 L146.8 73"/><path d="M100 100 L146.8 127"/>
+          <path d="M100 100 L100 154"/><path d="M100 100 L53.2 127"/><path d="M100 100 L53.2 73"/>
+        </g>
+        <circle cx="100" cy="100" r="14" fill="#0e1013" stroke="#ff9a3c" stroke-width="3"/>
+        <g fill="#ff9a3c"><circle cx="100" cy="86" r="2.5"/><circle cx="112" cy="100" r="2.5"/><circle cx="100" cy="114" r="2.5"/><circle cx="88" cy="100" r="2.5"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
 
-Запись
-Онлайн или по телефону. Подберём удобное время без очереди.
+<section class="services" id="services">
+  <div class="wrap">
+    <span class="tag">Услуги</span>
+    <h2>Всё для вашего авто в одном месте</h2>
+    <p class="lead">Прозрачные цены без скрытых доплат. Точную стоимость назовём после осмотра.</p>
+    <div class="grid3">
+      <div class="card reveal"><div class="ico">🛞</div><h3>Шиномонтаж</h3><p>Снятие, установка, балансировка, ремонт проколов. Работаем с R13–R22.</p><div class="price">от 1 600 ₽</div></div>
+      <div class="card reveal"><div class="ico">🔍</div><h3>Компьютерная диагностика</h3><p>Считываем ошибки, проверяем датчики и электронику всех марок.</p><div class="price">от 900 ₽</div></div>
+      <div class="card reveal"><div class="ico">🛢️</div><h3>Замена масла и ТО</h3><p>Масло, фильтры, жидкости. Плановое обслуживание по регламенту.</p><div class="price">от 1 200 ₽</div></div>
+      <div class="card reveal"><div class="ico">🔧</div><h3>Ремонт подвески</h3><p>Амортизаторы, рычаги, сайлентблоки, ступичные подшипники.</p><div class="price">от 1 500 ₽</div></div>
+      <div class="card reveal"><div class="ico">🛑</div><h3>Тормозная система</h3><p>Колодки, диски, суппорты, прокачка тормозной жидкости.</p><div class="price">от 1 000 ₽</div></div>
+      <div class="card reveal"><div class="ico">📐</div><h3>Развал-схождение</h3><p>3D-стенд, точная регулировка углов — машина держит дорогу.</p><div class="price">от 2 500 ₽</div></div>
+    </div>
+  </div>
+</section>
 
-Осмотр
-Мастер проверяет авто и называет точную цену до начала работ.
+<section id="calc">
+  <div class="wrap">
+    <span class="tag">Калькулятор</span>
+    <h2>Узнайте стоимость шиномонтажа за минуту</h2>
+    <p class="lead">Выберите радиус дисков и дополнительные услуги — получите ориентировочную цену комплекта из 4 колёс.</p>
+    <div class="calc">
+      <div class="panel">
+        <label for="radius">Радиус дисков</label>
+        <select id="radius">
+          <option value="1600">R13–R15</option>
+          <option value="2000" selected>R16–R17</option>
+          <option value="2600">R18–R19</option>
+          <option value="3200">R20–R22</option>
+        </select>
+        <label for="type">Тип автомобиля</label>
+        <select id="type">
+          <option value="1">Легковой</option>
+          <option value="1.25">Кроссовер / внедорожник</option>
+          <option value="1.5">Микроавтобус</option>
+        </select>
+        <div class="checks" style="margin-top:18px">
+          <label><input type="checkbox" value="800"> Балансировка колёс (+800 ₽)</label>
+          <label><input type="checkbox" value="600"> Мойка колёс (+600 ₽)</label>
+          <label><input type="checkbox" value="1000"> Сезонное хранение шин (+1 000 ₽)</label>
+          <label><input type="checkbox" value="400"> Замена вентилей (+400 ₽)</label>
+        </div>
+      </div>
+      <div class="panel">
+        <small style="color:var(--muted)">Ориентировочная стоимость</small>
+        <div class="total" id="total">0 ₽</div>
+        <p style="color:var(--muted);margin-bottom:22px">Итоговая цена подтверждается мастером после осмотра. При записи онлайн — скидка 5%.</p>
+        <a href="#contact" class="btn btn-primary">Записаться со скидкой</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-Работа
-Выполняем в срок. Можно наблюдать через окно в зоне ожидания.
+<section id="process" style="background:var(--bg2)">
+  <div class="wrap">
+    <span class="tag">Как работаем</span>
+    <h2>Четыре простых шага</h2>
+    <p class="lead">Никакой бюрократии — от заявки до выдачи ключей.</p>
+    <div class="steps">
+      <div class="step reveal"><h3>Запись</h3><p>Онлайн или по телефону. Подберём удобное время без очереди.</p></div>
+      <div class="step reveal"><h3>Осмотр</h3><p>Мастер проверяет авто и называет точную цену до начала работ.</p></div>
+      <div class="step reveal"><h3>Работа</h3><p>Выполняем в срок. Можно наблюдать через окно в зоне ожидания.</p></div>
+      <div class="step reveal"><h3>Гарантия</h3><p>Выдаём акт и гарантию 12 месяцев на все виды работ.</p></div>
+    </div>
+  </div>
+</section>
 
-Гарантия
-Выдаём акт и гарантию 12 месяцев на все виды работ.
+<section class="reviews" id="reviews" style="background:var(--bg)">
+  <div class="wrap">
+    <span class="tag">Отзывы</span>
+    <h2>Нам доверяют</h2>
+    <p class="lead">Рейтинг 4,9 на основе более 1 200 отзывов клиентов.</p>
+    <div class="grid3">
+      <div class="card reveal"><div class="stars">★★★★★</div><p>Переобул машину за 35 минут, без очереди. Цена ровно та, что назвали на входе. Рекомендую.</p><div class="who">Алексей М.<small>Toyota Camry</small></div></div>
+      <div class="card reveal"><div class="stars">★★★★★</div><p>Нашли причину стука в подвеске, которую два сервиса не могли найти. Сделали аккуратно и недорого.</p><div class="who">Марина К.<small>Hyundai Tucson</small></div></div>
+      <div class="card reveal"><div class="stars">★★★★★</div><p>Хранят мои шины уже второй сезон — всё чисто, подписано. Удобно, что напоминают о смене резины.</p><div class="who">Дмитрий С.<small>Skoda Octavia</small></div></div>
+    </div>
+  </div>
+</section>
 
-Отзывы
-Нам доверяют
-Рейтинг 4,9 на основе более 1 200 отзывов клиентов.
+<section id="faq" style="background:var(--bg2)">
+  <div class="wrap" style="max-width:820px">
+    <span class="tag">FAQ</span>
+    <h2>Частые вопросы</h2>
+    <p class="lead">Если не нашли ответ — позвоните, подскажем.</p>
+    <details><summary>Сколько времени занимает шиномонтаж?</summary><p>Комплект из четырёх колёс — около 30–40 минут, с балансировкой — до часа.</p></details>
+    <details><summary>Даёте ли вы гарантию?</summary><p>Да, 12 месяцев на все виды работ и 6 месяцев на запчасти, которые устанавливаем мы.</p></details>
+    <details><summary>Можно ли привезти свои запчасти?</summary><p>Можно. Установим, но гарантия в этом случае распространяется только на работу.</p></details>
+    <details><summary>Нужна ли предварительная запись?</summary><p>Не обязательна, но запись гарантирует, что вас примут без ожидания.</p></details>
+  </div>
+</section>
 
-★★★★★
-Переобул машину за 35 минут, без очереди. Цена ровно та, что назвали на входе. Рекомендую.
+<section id="contact">
+  <div class="wrap contact">
+    <div class="info">
+      <span class="tag">Контакты</span>
+      <h2>Запишитесь на удобное время</h2>
+      <p class="lead" style="margin-bottom:28px">Оставьте заявку — перезвоним в течение 10 минут в рабочее время.</p>
+      <p><b>г. Москва, ул. Промышленная, 12</b>Въезд со двора, ворота №3</p>
+      <p><b>+7 (800) 555-01-23</b>Звонок бесплатный</p>
+      <p><b>Ежедневно 08:00 – 21:00</b>Без обеда и выходных</p>
+    </div>
+    <form class="panel" id="form" novalidate>
+      <label for="name">Ваше имя</label>
+      <input id="name" placeholder="Иван" required>
+      <label for="tel">Телефон</label>
+      <input id="tel" type="tel" placeholder="+7 (___) ___-__-__" required>
+      <label for="srv">Услуга</label>
+      <select id="srv">
+        <option>Шиномонтаж</option><option>Диагностика</option><option>Замена масла и ТО</option>
+        <option>Ремонт подвески</option><option>Тормозная система</option><option>Развал-схождение</option>
+      </select>
+      <label for="date">Желаемая дата</label>
+      <input id="date" type="date">
+      <label for="msg">Комментарий</label>
+      <textarea id="msg" rows="3" placeholder="Марка и модель авто, что беспокоит"></textarea>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:20px" type="submit">Отправить заявку</button>
+      <div class="ok" id="ok">✅ Спасибо! Заявка принята, скоро свяжемся с вами.</div>
+    </form>
+  </div>
+</section>
+</main>
 
-Алексей М.
-Toyota Camry
-★★★★★
-Нашли причину стука в подвеске, которую два сервиса не могли найти. Сделали аккуратно и недорого.
+<footer>
+  <div class="wrap"><span>© 2026 ТурбоГараж. Все права защищены.</span><span>Демо-проект для портфолио</span></div>
+</footer>
 
-Марина К.
-Hyundai Tucson
-★★★★★
-Хранят мои шины уже второй сезон — всё чисто, подписано. Удобно, что напоминают о смене резины.
+<script>
+// меню
+const menu=document.getElementById('menu');
+document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
 
-Дмитрий С.
-Skoda Octavia
-FAQ
-Частые вопросы
-Если не нашли ответ — позвоните, подскажем.
+// появление блоков
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-Сколько времени занимает шиномонтаж?
-Даёте ли вы гарантию?
-Можно ли привезти свои запчасти?
-Нужна ли предварительная запись?
-Контакты
-Запишитесь на удобное время
-Оставьте заявку — перезвоним в течение 10 минут в рабочее время.
+// счётчики
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; cio.unobserve(e.target);
+  const to=+e.target.dataset.count,t0=performance.now();
+  (function tick(t){const p=Math.min((t-t0)/1500,1);e.target.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('ru-RU');if(p<1)requestAnimationFrame(tick)})(t0);
+}));
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 
-г. Москва, ул. Промышленная, 12
-Въезд со двора, ворота №3
+// калькулятор
+const r=document.getElementById('radius'),ty=document.getElementById('type'),
+      cb=[...document.querySelectorAll('.checks input')],tot=document.getElementById('total');
+function calc(){
+  const extra=cb.reduce((s,c)=>s+(c.checked?+c.value:0),0);
+  tot.textContent=Math.round(+r.value*+ty.value+extra).toLocaleString('ru-RU')+' ₽';
+}
+[r,ty,...cb].forEach(el=>el.addEventListener('change',calc));calc();
 
-+7 (800) 555-01-23
-Звонок бесплатный
-
-Ежедневно 08:00 – 21:00
-Без обеда и выходных
-
-Ваше имя
-Иван
-Телефон
-+7 (___) ___-__-__
-Услуга
-
-Шиномонтаж
-Желаемая дата
-
-дд.мм.гггг
-Комментарий
-Марка и модель авто, что беспокоит
-
- Отправить заявку
-© 2026 ТурбоГараж. Все права защищены.
-Демо-проект для портфолио
+// форма
+document.getElementById('date').min=new Date().toISOString().slice(0,10);
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('name'),t=document.getElementById('tel');
+  let bad=false;
+  [n,t].forEach(i=>{const x=!i.value.trim()||(i===t&&i.value.replace(/\D/g,'').length<10);i.style.borderColor=x?'#ff4d4d':'';bad=bad||x});
+  if(bad)return;
+  document.getElementById('ok').style.display='block';
+  e.target.reset();
+});
+</script>
+</body>
+</html>
